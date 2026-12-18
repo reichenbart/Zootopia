@@ -4,7 +4,7 @@ from data_fetcher import fetch_data
 
 def load_json_data(file_path):
     """loads a JSON file"""
-    with open(file_path, "r") as handle:
+    with open(file_path, "r", encoding="utf-8") as handle:
         return json.load(handle)
 
 
@@ -66,14 +66,14 @@ def serialize_animal(animal_obj):
 
 def read_template(file_path):
     """opens, reads and closes a given file. Returns the files content as a string"""
-    with open(file_path, "r") as html_file:
+    with open(file_path, "r", encoding="utf-8") as html_file:
         page = html_file.read()
     return page
 
 
 def write_template(content, file_path):
     """opens, writes given content to and closes a given file. Returns that file"""
-    with open(file_path, "w") as html_file:
+    with open(file_path, "w", encoding="utf-8") as html_file:
         new_page = html_file.write(content)
     return new_page
 
@@ -88,7 +88,7 @@ def main():
     page = read_template(starting_page)
 
     if not animal_info:
-        empty = f'<li class="cards__item"><h2>The animal "{animal}" does not exist.</h2></li>'
+        empty = f'<li class="cards__item"><h2>No result for "{animal}" with this filter.</h2></li>'
         animals_html = page.replace("__REPLACE_ANIMALS_INFO__", empty)
         write_template(animals_html, "animals.html")
     else:

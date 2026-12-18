@@ -22,4 +22,4 @@ def fetch_data(animal_name):
             json.dump(data, file, ensure_ascii=False, indent=4)
         print("Saved as animals_data.json")
     else:
-        print("Error:", response.status_code, response.text)
+        raise SystemExit(f"API error {response.status_code}: {response.text}")
