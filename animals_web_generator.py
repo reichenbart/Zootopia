@@ -14,7 +14,7 @@ def get_info(animals, filter_value):
 
     if filter_value is not None:
         for animal in animals:
-            if filter_value in animal.get('characteristics', {}).get('skin_type'):
+            if filter_value in animal.get('characteristics', {}).get('skin_type', ''):
                 output += serialize_animal(animal)
     else:
         for animal in animals:
